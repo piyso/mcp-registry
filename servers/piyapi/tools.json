@@ -1,0 +1,62 @@
+[
+  {
+    "name": "get_memory_context",
+    "description": "Call this first for any question about the user, their projects or past events. Returns the relevant memories, dated and oldest first, with any notes (stated facts, updates, standing instructions), for the host model to answer from.",
+    "arguments": [
+      { "name": "query", "type": "string", "desc": "Natural language question" },
+      { "name": "namespace", "type": "string", "desc": "Namespace to search", "optional": true },
+      { "name": "top_k", "type": "number", "desc": "Memories to retrieve (1-50)", "optional": true },
+      { "name": "timezone", "type": "string", "desc": "IANA time zone for memory dates and 'today', e.g. Asia/Kolkata", "optional": true }
+    ]
+  },
+  {
+    "name": "search_memories",
+    "description": "Hybrid search (semantic + keyword) across memories. Returns ranked results.",
+    "arguments": [
+      { "name": "query", "type": "string", "desc": "Natural language search query" },
+      { "name": "namespace", "type": "string", "desc": "Namespace to search", "optional": true },
+      { "name": "limit", "type": "number", "desc": "1-100 (default: 10)", "optional": true },
+      { "name": "as_of", "type": "string", "desc": "ISO 8601 date for a point-in-time query", "optional": true }
+    ]
+  },
+  {
+    "name": "store_memory",
+    "description": "Store a new memory. It is embedded, indexed and connected in the knowledge graph automatically.",
+    "arguments": [
+      { "name": "content", "type": "string", "desc": "Text content to remember" },
+      { "name": "namespace", "type": "string", "desc": "Namespace (default: \"default\")", "optional": true },
+      { "name": "memory_type", "type": "string", "desc": "user | system | conversation | document | note | task | event | episodic (default: note)", "optional": true },
+      { "name": "tags", "type": "array", "items": { "type": "string" }, "desc": "Tags for categorization", "optional": true }
+    ]
+  },
+  {
+    "name": "update_memory",
+    "description": "Update an existing memory. A new version is created automatically.",
+    "arguments": [
+      { "name": "memory_id", "type": "string", "desc": "ID of the memory" },
+      { "name": "content", "type": "string", "desc": "New content (re-embedded automatically)", "optional": true },
+      { "name": "tags", "type": "array", "items": { "type": "string" }, "desc": "Replace tags", "optional": true }
+    ]
+  },
+  {
+    "name": "delete_memory",
+    "description": "Delete a memory by ID (soft delete).",
+    "arguments": [
+      { "name": "memory_id", "type": "string", "desc": "ID of the memory" }
+    ]
+  },
+  {
+    "name": "search",
+    "description": "Search the user's memories (people, projects, preferences, decisions, past events). Returns up to 10 matches with ids; call fetch with an id for the full text.",
+    "arguments": [
+      { "name": "query", "type": "string", "desc": "What to look for, in plain words" }
+    ]
+  },
+  {
+    "name": "fetch",
+    "description": "Fetch one memory by the id search returned: its full text, a link, and when it was saved.",
+    "arguments": [
+      { "name": "id", "type": "string", "desc": "A memory id from search" }
+    ]
+  }
+]

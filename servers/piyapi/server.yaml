@@ -1,0 +1,24 @@
+name: piyapi
+type: remote
+meta:
+  category: ai
+  tags:
+    - ai
+    - memory
+    - knowledge-base
+    - remote
+about:
+  title: PiyAPI Memory
+  description: "Long-term memory for AI agents: recall what users said across sessions, and save what lasts."
+  icon: https://raw.githubusercontent.com/Negentro-ai/piyapi-sdks/main/assets/piyapi-logo-400.png
+remote:
+  transport_type: streamable-http
+  url: https://mcp.piyapi.cloud/mcp
+  headers:
+    Authorization: "Bearer ${PIYAPI_API_KEY}"
+config:
+  description: Provide a PiyAPI API key (free at https://piyapi.cloud).
+  secrets:
+    - name: piyapi.api_key
+      env: PIYAPI_API_KEY
+      example: <YOUR_API_KEY>
